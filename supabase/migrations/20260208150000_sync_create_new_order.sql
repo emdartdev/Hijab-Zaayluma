@@ -47,7 +47,8 @@ CREATE OR REPLACE FUNCTION create_new_order(
   p_total_price numeric,
   p_discount_amount numeric DEFAULT 0,
   p_coupon_id text DEFAULT NULL,
-  p_notes text DEFAULT NULL
+  p_notes text DEFAULT NULL,
+  p_shipping_fee numeric DEFAULT 0
 )
 RETURNS json
 LANGUAGE plpgsql
@@ -66,14 +67,7 @@ BEGIN
   -- Cast coupon ID to UUID if provided
   v_coupon_uuid := NULLIF(p_coupon_id, '')::uuid;
 
-  -- 1. Generate order number (HH-YYYYMMDD-XXXX)
-  -- The trigger 'set_order_number' will handle this on insert, 
-  -- but we can also manually set it if needed. 
-  -- Actually, the table has a trigger 'set_order_number' as seen in the migration.
-  
-  -- 2. Insert the main order record
-  -- For backward compatibility or simple tracking, we'll store the first item's ID in the main order table if it exists
-  -- although moving forward we should rely on order_items.
+  -- 1. Insert the main order record
   INSERT INTO orders (
     customer_name,
     customer_phone,
@@ -82,6 +76,7 @@ BEGIN
     discount_amount,
     coupon_id,
     notes,
+    shipping_fee,
     status
   ) VALUES (
     p_customer_name,
@@ -91,11 +86,12 @@ BEGIN
     p_discount_amount,
     v_coupon_uuid,
     p_notes,
+    p_shipping_fee,
     'pending'
   )
   RETURNING id INTO v_order_id;
 
-  -- 3. Loop through items and process each
+  -- 2. Loop through items and process each
   FOR v_item IN SELECT * FROM jsonb_array_elements(p_items)
   LOOP
     v_product_size_id := (v_item->>'product_size_id')::uuid;
@@ -135,14 +131,14 @@ BEGIN
     );
   END LOOP;
 
-  -- 4. Update coupon usage if applicable
+  -- 3. Update coupon usage if applicable
   IF v_coupon_uuid IS NOT NULL THEN
     UPDATE coupons
     SET used_count = used_count + 1
     WHERE id = v_coupon_uuid;
   END IF;
 
-  -- Return the created order details (main order record)
+  -- Return the created order details
   RETURN (
     SELECT row_to_json(orders)
     FROM orders
@@ -153,3 +149,4 @@ $$;
 
 -- Force PostgREST to reload its schema cache
 NOTIFY pgrst, 'reload schema';
+

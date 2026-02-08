@@ -215,6 +215,11 @@ const TrackOrder = () => {
                       </div>
                     )}
                     <div className="flex justify-between text-sm">
+                      <span className="text-muted-foreground">ডেলিভারি চার্জ</span>
+                      <span className="text-foreground">৳{order.shipping_fee}</span>
+                    </div>
+                    <div className="flex justify-between text-sm">
+
                       <span className="text-muted-foreground">অর্ডারের তারিখ</span>
                       <span className="text-foreground">{formatDate(order.created_at)}</span>
                     </div>

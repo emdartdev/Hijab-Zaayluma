@@ -47,6 +47,7 @@ import type { Json } from '@/integrations/supabase/types';
    trust_badges?: Array<{ icon: string; text: string }>;
    floating_tags?: Array<{ text: string; position: string }>;
    whatsapp_number?: string;
+   youtube_url?: string;
  }
  
  export interface TrustMetadata {

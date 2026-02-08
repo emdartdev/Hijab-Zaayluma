@@ -78,13 +78,13 @@ const Navbar = () => {
                   key={link.name}
                   href={link.href}
                   onClick={(e) => { e.preventDefault(); scrollToSection(link.href); }}
-                  className="text-muted-foreground hover:text-primary transition-colors font-medium py-2"
+                  className="text-muted-foreground hover:text-primary transition-colors font-medium py-3 px-2 rounded-lg hover:bg-primary/5 active:bg-primary/10 transition-all"
                 >
                   {link.name}
                 </a>
               ))}
-              <Link to="/track-order" onClick={() => setIsOpen(false)}>
-                <Button variant="outline" size="sm" className="gap-2 w-full mt-2">
+              <Link to="/track-order" onClick={() => setIsOpen(false)} className="w-full">
+                <Button variant="outline" size="lg" className="gap-2 w-full mt-2">
                   <Package className="w-4 h-4" />
                   Track Order
                 </Button>

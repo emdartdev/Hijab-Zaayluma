@@ -70,6 +70,7 @@ interface HeroMetadata {
   whatsapp_number?: string;
   trust_badges?: Array<{ icon: string; text: string }>;
   floating_tags?: Array<{ text: string; position: string }>;
+  youtube_url?: string;
 }
 
 interface FooterMetadata {
@@ -450,6 +451,14 @@ const Content = () => {
                 value={heroMeta.whatsapp_number || ''}
                 onChange={(e) => setHeroMeta({ ...heroMeta, whatsapp_number: e.target.value })}
                 placeholder="8801XXXXXXXXX"
+              />
+            </div>
+            <div>
+              <Label>YouTube ভিডিও লিংক</Label>
+              <Input
+                value={heroMeta.youtube_url || ''}
+                onChange={(e) => setHeroMeta({ ...heroMeta, youtube_url: e.target.value })}
+                placeholder="https://www.youtube.com/watch?v=..."
               />
             </div>
           </div>

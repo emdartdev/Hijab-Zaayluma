@@ -45,7 +45,9 @@ interface Order {
   customer_address: string;
   total_price: number;
   discount_amount: number | null;
+  shipping_fee?: number;
   status: 'pending' | 'confirmed' | 'shipped' | 'delivered';
+
   notes: string | null;
   created_at: string;
 }
@@ -401,10 +403,17 @@ const Orders = () => {
                     <p className="font-medium text-green-600">-৳{selectedOrder.discount_amount}</p>
                   </div>
                 )}
+                {selectedOrder.shipping_fee && selectedOrder.shipping_fee > 0 && (
+                  <div>
+                    <p className="text-sm text-muted-foreground">ডেলিভারি চার্জ</p>
+                    <p className="font-medium">৳{selectedOrder.shipping_fee}</p>
+                  </div>
+                )}
                 <div>
                   <p className="text-sm text-muted-foreground">মোট মূল্য</p>
                   <p className="font-bold text-lg">৳{selectedOrder.total_price}</p>
                 </div>
+
                 <div className="col-span-2">
                   <p className="text-sm text-muted-foreground">অর্ডারের তারিখ</p>
                   <p className="font-medium">{formatDate(selectedOrder.created_at)}</p>

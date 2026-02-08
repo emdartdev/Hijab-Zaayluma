@@ -53,20 +53,36 @@ const HeroSection = () => {
               <span className="text-sm font-medium">{badgeText}</span>
             </div>
             
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground leading-tight mb-6">
+            <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-foreground leading-[1.15] mb-6">
               {title}
               <span className="text-gradient block mt-2">{subtitle}</span>
             </h1>
             
-            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-8 max-w-lg mx-auto md:mx-0">
+            <p className="text-base md:text-xl text-muted-foreground leading-relaxed mb-8 max-w-lg mx-auto md:mx-0">
               {description}
             </p>
+
+            {metadata?.youtube_url && (
+              <div className="mb-8 w-full max-w-lg mx-auto md:mx-0 aspect-video rounded-2xl overflow-hidden shadow-2xl ring-1 ring-primary/10">
+                <iframe
+                  width="100%"
+                  height="100%"
+                  src={metadata.youtube_url.includes('youtube.com/embed/') 
+                    ? metadata.youtube_url 
+                    : `https://www.youtube.com/embed/${metadata.youtube_url.split('v=')[1]?.split('&')[0] || metadata.youtube_url.split('youtu.be/')[1]?.split('?')[0] || metadata.youtube_url}`}
+                  title="YouTube video player"
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                ></iframe>
+              </div>
+            )}
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
               <Button 
                 variant="hero" 
                 size="xl" 
-                className="gap-2"
+                className="gap-2 w-full sm:w-auto"
                 onClick={scrollToProduct}
               >
                 <ShoppingBag className="w-5 h-5" />
@@ -76,7 +92,7 @@ const HeroSection = () => {
               <Button 
                 variant="whatsapp" 
                 size="xl" 
-                className="gap-2"
+                className="gap-2 w-full sm:w-auto"
                 onClick={openWhatsApp}
               >
                 <MessageCircle className="w-5 h-5" />
@@ -85,10 +101,10 @@ const HeroSection = () => {
             </div>
 
             {/* Trust badges */}
-            <div className="flex items-center gap-6 mt-8 justify-center md:justify-start text-sm text-muted-foreground">
+            <div className="flex flex-wrap items-center gap-4 md:gap-6 mt-8 justify-center md:justify-start text-xs md:text-sm text-muted-foreground font-medium">
               {trustBadges.map((badge, index) => (
-                <div key={index} className="flex items-center gap-2">
-                  <span className="text-2xl">{badge.icon}</span>
+                <div key={index} className="flex items-center gap-2 bg-secondary/20 px-3 py-1.5 rounded-full">
+                  <span className="text-xl md:text-2xl">{badge.icon}</span>
                   <span>{badge.text}</span>
                 </div>
               ))}
@@ -96,11 +112,11 @@ const HeroSection = () => {
           </div>
 
           {/* Hero Image */}
-          <div className="order-1 md:order-2 flex justify-center">
+          <div className="order-1 md:order-2 flex justify-center mt-4 md:mt-0">
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 rounded-[2rem] blur-3xl transform scale-110"></div>
-              <div className="relative bg-card rounded-[2rem] p-3 shadow-card">
-                <div className="w-64 h-80 md:w-80 md:h-[420px] rounded-2xl overflow-hidden">
+              <div className="relative bg-card rounded-[2rem] p-2.5 md:p-3 shadow-card transition-transform duration-500 hover:scale-[1.02]">
+                <div className="w-[240px] h-[300px] sm:w-64 sm:h-80 md:w-80 md:h-[420px] rounded-2xl overflow-hidden">
                   <img 
                     src={heroImage} 
                     alt="প্রিমিয়াম হিজাব" 
@@ -109,15 +125,15 @@ const HeroSection = () => {
                 </div>
               </div>
               
-              {/* Floating elements */}
+              {/* Floating elements - Hidden on very small screens to avoid clutter */}
               {floatingTags.map((tag, index) => (
                 <div 
                   key={index}
                   className={`absolute ${
                     tag.position === 'top-right' 
-                      ? '-top-4 -right-4 bg-secondary text-secondary-foreground animate-bounce-subtle' 
-                      : '-bottom-4 -left-4 bg-primary text-primary-foreground'
-                  } px-3 py-1 rounded-full text-sm font-medium shadow-soft`}
+                      ? '-top-4 -right-2 sm:-right-4 bg-secondary text-secondary-foreground animate-bounce-subtle' 
+                      : '-bottom-4 -left-2 sm:-left-4 bg-primary text-primary-foreground'
+                  } px-3 py-1.5 rounded-full text-[10px] sm:text-xs md:text-sm font-semibold shadow-soft whitespace-nowrap z-10`}
                 >
                   {tag.text}
                 </div>

@@ -23,8 +23,11 @@ import Settings from "./pages/admin/Settings";
 // Admin components
 import AdminLayout from "./components/admin/AdminLayout";
 import ProtectedRoute from "./components/admin/ProtectedRoute";
+import ScrollToTop from "./components/ScrollToTop";
 
 const queryClient = new QueryClient();
+
+
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -32,7 +35,9 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <ScrollToTop />
         <AuthProvider>
+
           <Routes>
             {/* Public routes */}
             <Route path="/" element={<Index />} />

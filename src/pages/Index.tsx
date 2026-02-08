@@ -1,5 +1,6 @@
 import Navbar from '@/components/landing/Navbar';
 import HeroSection from '@/components/landing/HeroSection';
+import ColorSlider from '@/components/landing/ColorSlider';
 import ProblemSection from '@/components/landing/ProblemSection';
 import SolutionSection from '@/components/landing/SolutionSection';
 import TrustSection from '@/components/landing/TrustSection';
@@ -12,6 +13,7 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       <HeroSection />
+      <ColorSlider />
       <ProblemSection />
       <SolutionSection />
       <TrustSection />
